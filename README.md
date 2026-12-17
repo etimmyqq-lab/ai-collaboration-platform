@@ -4,6 +4,8 @@ English | [繁體中文](README.zh-TW.md)
 
 A local web app where one Claude Code **coordinator** hands out work to several AI coding agents — Claude Code, OpenAI Codex CLI, Google Antigravity (`agy`) and Muse (meta.ai) — collects their replies and writes a conclusion. Use it for multi-agent review and discussion, or let several AIs **write code at the same time**, each on its own git branch, with one of them integrating and running the tests.
 
+![Screenshot: a coordinator and three AI members reviewing a login flow (demo data)](assets/screenshot.png)
+
 > Personal open-source project. Not affiliated with Anthropic, OpenAI, Google or Meta. Follow each CLI's and website's own terms of use.
 
 - **Left:** one live terminal window per AI (avatar, name, status). A working seat glows; a seat waiting on a confirmation prompt flashes yellow. Click into a window to type directly (the coordinator won't wake or press for that seat while you type); double-click the header or press "Zoom" to focus one seat. [herdr](https://github.com/herdrdev/herdr) runs underneath as the terminal engine; its UI never appears.

@@ -4,6 +4,8 @@
 
 在瀏覽器裡讓一位 Claude Code「主持人」透過 council 工具派工給 Claude、Codex、AGT（agy）和 Muse（meta.ai），收齊回覆後彙整結論。可以只做審查討論，也可以讓多個 AI 同時寫程式（各自一個 git 分支），最後由一位整合、跑測試。
 
+![畫面：主持人和三位 AI 成員一起審查登入流程（示範資料）](assets/screenshot.png)
+
 > 這是個人開源專案，與 Anthropic、OpenAI、Google、Meta 沒有任何關係。各家 CLI 和網站的使用條款請自行遵守。
 
 - 左邊：每位 AI 一個自己的視窗（頭像、名稱、狀態）。工作中的外框發光，停在確認畫面時黃框閃爍；點進視窗可以直接打字（打字的幾秒內主持人不會叫醒或代按那一格），雙擊標題或按「放大」只看那一格。[herdr](https://github.com/herdrdev/herdr) 只在背後當引擎，畫面上不會出現它的介面。
