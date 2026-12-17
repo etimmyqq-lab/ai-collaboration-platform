@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>AI Collaboration Platform</title>
+<link rel="stylesheet" href="/xterm/css/xterm.css">
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<header id="top">
+  <h1>AI Collaboration Platform</h1>
+  <span id="topic" class="muted"></span>
+  <span id="phase" class="pill">待命</span>
+  <span id="busy"></span>
+  <span id="controls" class="hidden">
+    <button id="pause">暫停</button><button id="resume">繼續</button>
+    <button id="addAssign">派工上限 +6</button><button id="stop" class="danger">停止</button>
+  </span>
+  <button id="memBtn" title="每個專案每一場留下的記憶卡">專案記憶</button>
+</header>
+<main>
+  <section id="stage">
+    <form id="setup" class="card">
+      <div class="title">開始一場協作</div>
+      <label>議題<textarea id="task" rows="3" placeholder="要大家討論或審查什麼？" required></textarea></label>
+      <label>工作目錄<input id="cwd" placeholder="例如 D:\專案\my-app" required></label>
+      <p id="memHint" class="hint hidden"></p>
+      <div class="row">
+        <label>模式<select id="mode"><option value="review">只審查</option><option value="edit">可改檔（一次一位）</option><option value="build">多人同時寫程式（各自分支）</option></select></label>
+        <label>主持人代按<select id="press">
+          <option value="mode" selected>B 依模式（只審查時不按寫檔／指令）</option>
+          <option value="all">A 全部代按</option>
+          <option value="safe">C 只按安全的（工具授權、略過更新）</option>
+          <option value="off">不代按（自己按）</option>
+        </select></label>
+      </div>
+      <fieldset id="members"><legend>參與者</legend>
+        <label class="chip"><input type="checkbox" value="claude" checked><span class="av av-claude"></span>Claude</label>
+        <label class="chip"><input type="checkbox" value="codex" checked><span class="av av-codex"></span>Codex</label>
+        <label class="chip"><input type="checkbox" value="agt" checked><span class="av av-agt"></span>AGT</label>
+        <label class="chip"><input type="checkbox" value="muse"><span class="av av-muse"></span>Muse</label>
+      </fieldset>
+      <button type="submit" class="primary">開始協作</button>
+      <p class="hint">每位 AI 會有自己的視窗。工作中的外框發光，停在確認畫面時黃框閃爍；主持人會依「主持人代按」的設定替你按，不在授權內的會問你。真人驗證一律要你自己處理。</p>
+    </form>
+    <div id="grid"></div>
+    <div id="memView" class="hidden">
+      <div class="memTop"><button id="memBack">← 返回</button><span id="memTitle" class="title">專案記憶</span></div>
+      <div id="memBody"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div id="ask" class="card warn hidden">
+      <div class="title">主持人問你</div>
+      <div id="askText"></div>
+      <form id="askForm" class="row"><input id="askInput" placeholder="你的回答" required><button class="primary">回答</button></form>
+    </div>
+
+    <div id="tasks" class="card hidden"></div>
+
+    <div id="conclusion" class="card ok hidden">
+      <div class="title">結論</div>
+      <pre id="conclusionText"></pre>
+      <div class="row"><button id="copy">複製</button><button id="download">下載 .md</button><button id="newSession">開新協作</button></div>
+    </div>
+
+    <div id="board" class="card">
+      <div class="boardHead"><span class="title">公布欄</span><span id="filters"><button data-f="" class="on">全部</button><button data-f="task reply">派工／回覆</button><button data-f="press">代按</button><button data-f="chair answer system">主席／系統</button><button data-f="conclusion">結論</button></span></div>
+      <ol id="timeline"></ol>
+    </div>
+
+    <form id="chairForm" class="row hidden"><input id="chairInput" placeholder="主席裁決／補充給主持人"><button>送出</button></form>
+
+    <details id="extBox" class="card"><summary>Muse 擴充功能金鑰</summary>
+      <p class="hint">載入 extension 資料夾後，在擴充功能「選項」頁貼上這組金鑰。</p>
+      <div class="row"><input id="extToken" readonly><button id="extCopy">複製</button><button id="extReset">重置</button></div>
+    </details>
+  </aside>
+</main>
+<div id="errors"></div>
+<script src="/xterm/lib/xterm.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "AI Collaboration Platform 橋接（Muse）",
+  "version": "1.0.0",
+  "description": "把 AI Collaboration Platform 的任務送進 meta.ai，並把 Muse 的回答交回協作。",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsy5fR1gnVj1GZKdCaJyKzJAcsLcGKe6WaKNrPTON8HxiMVjo4u1vVW4UER7LJc9hMHpZ2bUn0Wm+94vdN/Rc/Qt2bZOfpniAM+Hqtyh1qbFiuFEDNJaWCcgGCUYGvZgXccyxl0N/t32xPe0VgCA2c04BZPFKk4ZPO0pTA2YIcsCdbnN9fyHw7U06SyhfKB2epq4ai3GgZZI5FynFn2dghsOS/E46vmvo4IAnJovRyKY1UdHEWlJdFTu9cxSv34fwf+kidS4iHbLi3wRhOzoZ+DirV6LF9ZGyOWb0yoYJBTMzkmmuSbR0FRsPtpQsEShFVD+p3ZTpqqN20sja0CDf/wIDAQAB",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.meta.ai/*"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.meta.ai/*"
+      ],
+      "js": [
+        "muse-logic.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "AI Collaboration Platform 橋接"
+  }
+}

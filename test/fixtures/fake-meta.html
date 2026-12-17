@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Meta AI</title></head>
+<body>
+<div id="msgs"></div>
+<div data-testid="composer-input" contenteditable="true" style="min-height:40px;border:1px solid #999"></div>
+<button data-testid="composer-send-button">送出</button>
+<script>
+const input = document.querySelector('[data-testid=composer-input]'), msgs = document.getElementById('msgs');
+input.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+document.querySelector('[data-testid=composer-send-button]').addEventListener('click', () => {
+  const text = input.innerText.trim(); if (!text) return;
+  input.textContent = '';
+  msgs.append(Object.assign(document.createElement('div'), { textContent: text }));
+  msgs.lastChild.setAttribute('data-message-role', 'user');
+  const a = document.createElement('div'); a.setAttribute('data-testid', 'assistant-message'); msgs.append(a);
+  const stop = document.createElement('button'); stop.setAttribute('data-testid', 'composer-stop-button'); stop.textContent = '停止'; document.body.append(stop);
+  const answer = `收到 ${text.length} 字。**重點**：${text.slice(-12)}`; let i = 0;
+  const t = setInterval(() => {
+    i += 8; a.textContent = answer.slice(0, i);
+    if (i >= answer.length) { clearInterval(t); stop.remove(); const like = document.createElement('button'); like.setAttribute('aria-label', 'Like this response'); like.textContent = '👍'; a.after(like); }
+  }, 150);
+});
+</script>
+</body></html>
