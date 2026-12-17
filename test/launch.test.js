@@ -2,13 +2,13 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const L = require('../src/herdr/launch');
-const MCP = 'D:\\MIX\\council-web\\src\\mcp\\council-mcp.js';
+const MCP = 'D:\\apps\\council-web\\src\\mcp\\council-mcp.js';
 
 test('codex cmd uses single-quoted TOML and forward slashes', () => {
   const line = L.codexCmd({ mcpPath: MCP, cred: 'abc123', port: 5300 });
   assert.match(line, /^codex /);
   assert.ok(line.includes("-c mcp_servers.council.command='node'"));
-  assert.ok(line.includes("-c mcp_servers.council.args=['D:/MIX/council-web/src/mcp/council-mcp.js','--seat','codex','--cred','abc123','--port','5300']"));
+  assert.ok(line.includes("-c mcp_servers.council.args=['D:/apps/council-web/src/mcp/council-mcp.js','--seat','codex','--cred','abc123','--port','5300']"));
   assert.ok(!line.includes('"'));
 });
 test('coordinator cmd uses --tools "" strict mcp and allowedTools mcp__council__*', () => {
@@ -34,7 +34,7 @@ test('cmd files use CRLF and mcp json has seat cred port args', () => {
   assert.deepEqual(j.mcpServers.council, { type: 'stdio', command: 'node', args: [MCP, '--seat', 'coordinator', '--cred', 'c1', '--port', '5300'] });
 });
 test('codex in build mode reaches the main repo via config, never --add-dir (it exits in an untrusted folder)', () => {
-  const line = L.codexCmd({ mcpPath: 'C:\\m\\council-mcp.js', cred: 'c', port: 1, addDir: 'D:\\MIX\\3D' });
+  const line = L.codexCmd({ mcpPath: 'C:\\m\\council-mcp.js', cred: 'c', port: 1, addDir: 'D:\\work\\demo' });
   assert.ok(!line.includes('--add-dir'));
-  assert.ok(line.includes("-c sandbox_workspace_write.writable_roots=['D:/MIX/3D']"), line);
+  assert.ok(line.includes("-c sandbox_workspace_write.writable_roots=['D:/work/demo']"), line);
 });
